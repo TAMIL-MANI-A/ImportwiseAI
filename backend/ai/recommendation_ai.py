@@ -1,0 +1,2 @@
+class RecommendationAI:
+    pass
