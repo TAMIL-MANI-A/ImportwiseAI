@@ -58,7 +58,7 @@ def analyze_product(data):
     from openai import OpenAI
     client = OpenAI(
         base_url="https://router.huggingface.co/v1",
-        api_key=os.environ.get("HF_TOKEN"),
+        api_key="REDACTED",
     )
 
     response = client.chat.completions.create(

@@ -5,6 +5,7 @@ from services.delivery_service import safe_calculate_delivery
 from services.duty_service import safe_calculate
 from services.price_compare_service import safe_compare
 from services.ai_agent_service import safe_ai_analysis
+from services.price_search_service import compare_prices_across_sites
 from scraper.product_scraper import scrape_product
 
 
@@ -115,6 +116,28 @@ def analyze_product():
     }
 
     return jsonify(result)
+
+
+
+# ---------------------------------
+# MULTI-SITE PRICE COMPARISON
+# ---------------------------------
+
+@app.route("/compare-prices", methods=["POST"])
+def compare_prices():
+    data = request.json
+    product_name = data.get("product_name", "").strip()
+
+    if not product_name:
+        return {"error": "product_name is required"}, 400
+
+    try:
+        result = compare_prices_across_sites(product_name)
+        return jsonify(result)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        return {"error": f"Comparison failed: {str(e)}"}, 500
 
 
 # ---------------------------------
