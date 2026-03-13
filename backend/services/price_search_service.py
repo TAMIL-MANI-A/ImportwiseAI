@@ -3,7 +3,7 @@ import re
 import requests
 from dotenv import load_dotenv
 load_dotenv()
-HF_TOKEN = "REDACTED"
+HF_TOKEN = os.environ.get("HF_TOKEN")
 USD_TO_INR = 85  # fallback rate
 IMPORT_DUTY_RATE = 0.30   # ~30% total (BCD + SWS + IGST for electronics)
 SHIPPING_FLAT   = 1200    # flat shipping INR estimate
